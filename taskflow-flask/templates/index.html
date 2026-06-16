@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Tasks List</h2>
+
+{% for task in tasks %}
+<div class="card">
+
+    <h3>{{ task.title }}</h3>
+
+    <p>{{ task.description }}</p>
+
+    <p>
+        Status:
+        {% if task.completed %}
+            ✅ Completed
+        {% else %}
+            ⏳ Pending
+        {% endif %}
+    </p>
+
+    <a href="/toggle/{{ task.id }}">Change Status</a>
+    <a href="/edit/{{ task.id }}">Edit</a>
+    <a href="/delete/{{ task.id }}">Delete</a>
+
+</div>
+{% endfor %}
+
+{% endblock %}
